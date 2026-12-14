@@ -221,3 +221,28 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# EuroGrid Intelligence - Data files
+/data/bronze/*
+/data/silver/*
+/data/gold/*
+/data/quarantine/*
+
+# Preserve directory structure
+!/data/bronze/.gitkeep
+!/data/silver/.gitkeep
+!/data/gold/.gitkeep
+!/data/quarantine/.gitkeep
+
+# Local databases
+*.duckdb
+*.duckdb.wal
+
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+
