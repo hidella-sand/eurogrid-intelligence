@@ -1,0 +1,21 @@
+{
+    "dataset": "world_bank_population",
+    "layer": "Silver",
+    "input_records": 10906,
+    "accepted_records": 1299,
+    "excluded_records": 9402,
+    "quarantined_records": 205,
+    "acceptance_rate_pct": 11.91,
+    "exclusion_reason": "Outside country-year scope",
+    "validation_failures": {
+        "DQ-02: Missing country code": 205
+    },
+    "countries_and_economies": 37,
+    "expected_country_year_pairs": 1299,
+    "matched_country_year_pairs": 1299,
+    "unmatched_country_year_pairs": 0,
+    "population_coverage_pct": 100.0,
+    "missing_country_year_pairs": [],
+    "reconciliation_status": "PASSED",
+    "output_verification": "PASSED"
+}

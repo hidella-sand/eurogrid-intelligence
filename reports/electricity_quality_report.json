@@ -1,0 +1,26 @@
+{
+    "dataset": "ember_electricity",
+    "layer": "Silver",
+    "input_records": 27541,
+    "accepted_records": 26969,
+    "excluded_records": 572,
+    "quarantined_records": 0,
+    "acceptance_rate_pct": 97.92,
+    "exclusion_reason": "Regional aggregates",
+    "validation_failures": {},
+    "missing_optional_values": {
+        "generation_yoy_twh": 785,
+        "generation_yoy_pct": 6056,
+        "source_share_pct": 0,
+        "share_yoy_pp": 785,
+        "emissions_mtco2e": 1299,
+        "emissions_yoy_mtco2e": 2047,
+        "emissions_yoy_pct": 8988,
+        "emissions_share_pct": 1299,
+        "emissions_intensity": 6682
+    },
+    "negative_net_imports_retained": 511,
+    "countries_and_economies": 37,
+    "reconciliation_status": "PASSED",
+    "output_verification": "PASSED"
+}

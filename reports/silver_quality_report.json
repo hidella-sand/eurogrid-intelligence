@@ -1,0 +1,158 @@
+{
+    "project": "EuroGrid Intelligence",
+    "layer": "Silver",
+    "completed_at_utc": "2026-12-15T19:53:30.756739+00:00",
+    "duration_seconds": 4.046,
+    "pipeline_status": "PASSED",
+    "steps": [
+        {
+            "step": "Bronze integrity verification",
+            "status": "PASSED",
+            "duration_seconds": 0.833
+        },
+        {
+            "step": "Electricity transformation",
+            "status": "PASSED",
+            "duration_seconds": 1.091
+        },
+        {
+            "step": "Population transformation",
+            "status": "PASSED",
+            "duration_seconds": 0.981
+        },
+        {
+            "step": "Country metadata transformation",
+            "status": "PASSED",
+            "duration_seconds": 1.044
+        }
+    ],
+    "totals": {
+        "input_records": 38743,
+        "accepted_records": 28305,
+        "excluded_records": 10233,
+        "quarantined_records": 205,
+        "acceptance_rate_pct": 73.06,
+        "reconciliation_status": "PASSED"
+    },
+    "business_key_validation": {
+        "electricity": {
+            "business_key": [
+                "iso3_code",
+                "year",
+                "energy_source"
+            ],
+            "null_key_records": 0,
+            "duplicate_key_groups": 0
+        },
+        "population": {
+            "business_key": [
+                "iso3_code",
+                "year"
+            ],
+            "null_key_records": 0,
+            "duplicate_key_groups": 0
+        },
+        "countries": {
+            "business_key": [
+                "iso3_code"
+            ],
+            "null_key_records": 0,
+            "duplicate_key_groups": 0
+        }
+    },
+    "integration_validation": {
+        "required_countries": 37,
+        "matched_countries": 37,
+        "metadata_coverage_pct": 100.0,
+        "required_country_year_pairs": 1299,
+        "matched_country_year_pairs": 1299,
+        "population_coverage_pct": 100.0,
+        "missing_country_codes": [],
+        "missing_population_keys": [],
+        "electricity_rows_before_join": 26969,
+        "electricity_rows_after_join": 26969,
+        "join_cardinality_status": "PASSED",
+        "coverage_status": "PASSED"
+    },
+    "datasets": {
+        "electricity": {
+            "dataset": "ember_electricity",
+            "layer": "Silver",
+            "input_records": 27541,
+            "accepted_records": 26969,
+            "excluded_records": 572,
+            "quarantined_records": 0,
+            "acceptance_rate_pct": 97.92,
+            "exclusion_reason": "Regional aggregates",
+            "validation_failures": {},
+            "missing_optional_values": {
+                "generation_yoy_twh": 785,
+                "generation_yoy_pct": 6056,
+                "source_share_pct": 0,
+                "share_yoy_pp": 785,
+                "emissions_mtco2e": 1299,
+                "emissions_yoy_mtco2e": 2047,
+                "emissions_yoy_pct": 8988,
+                "emissions_share_pct": 1299,
+                "emissions_intensity": 6682
+            },
+            "negative_net_imports_retained": 511,
+            "countries_and_economies": 37,
+            "reconciliation_status": "PASSED",
+            "output_verification": "PASSED"
+        },
+        "population": {
+            "dataset": "world_bank_population",
+            "layer": "Silver",
+            "input_records": 10906,
+            "accepted_records": 1299,
+            "excluded_records": 9402,
+            "quarantined_records": 205,
+            "acceptance_rate_pct": 11.91,
+            "exclusion_reason": "Outside country-year scope",
+            "validation_failures": {
+                "DQ-02: Missing country code": 205
+            },
+            "countries_and_economies": 37,
+            "expected_country_year_pairs": 1299,
+            "matched_country_year_pairs": 1299,
+            "unmatched_country_year_pairs": 0,
+            "population_coverage_pct": 100.0,
+            "missing_country_year_pairs": [],
+            "reconciliation_status": "PASSED",
+            "output_verification": "PASSED"
+        },
+        "countries": {
+            "dataset": "world_bank_countries",
+            "layer": "Silver",
+            "input_records": 296,
+            "accepted_records": 37,
+            "excluded_records": 259,
+            "quarantined_records": 0,
+            "acceptance_rate_pct": 12.5,
+            "exclusion_reason": "Outside country scope",
+            "excluded_aggregates": 79,
+            "validation_failures": {},
+            "expected_countries": 37,
+            "matched_countries": 37,
+            "unmatched_countries": 0,
+            "metadata_coverage_pct": 100.0,
+            "unmatched_country_codes": [],
+            "missing_optional_values": {
+                "iso2_code": 0,
+                "wb_region": 0,
+                "income_group": 0,
+                "capital_city": 0,
+                "capital_latitude": 0,
+                "capital_longitude": 0,
+                "lending_type": 0
+            },
+            "invalid_coordinates": {
+                "capital_latitude": 0,
+                "capital_longitude": 0
+            },
+            "reconciliation_status": "PASSED",
+            "output_verification": "PASSED"
+        }
+    }
+}

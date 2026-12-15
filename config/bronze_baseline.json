@@ -1,0 +1,65 @@
+{
+    "project": "EuroGrid Intelligence",
+    "layer": "Bronze",
+    "verified_at_utc": "2026-12-15T19:28:52.437906+00:00",
+    "dataset_count": 3,
+    "total_records": 38743,
+    "total_bytes": 6391558,
+    "validation_status": "PASSED",
+    "datasets": [
+        {
+            "dataset": "ember_electricity",
+            "provider": "Ember",
+            "source_url": "https://ember-energy.org/data/yearly-electricity-data/",
+            "acquisition_method": "Manual CSV download",
+            "filename": "ember_electricity_yearly.csv",
+            "format": "CSV",
+            "record_count": 27541,
+            "column_count": 23,
+            "file_size_bytes": 4084671,
+            "sha256": "817c052fe52dc5bc9de1374bdbe63e678162d568b94c3630beffa5c4f2a9496c",
+            "source_metadata": {},
+            "validation_status": "PASSED"
+        },
+        {
+            "dataset": "world_bank_population",
+            "provider": "World Bank",
+            "source_url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL",
+            "acquisition_method": "REST API",
+            "filename": "world_bank_population.json",
+            "format": "JSON",
+            "record_count": 10906,
+            "column_count": 10,
+            "file_size_bytes": 2192933,
+            "sha256": "f4ae9a0a2bed4cc7b572f5d8a3a3da17621a27d3e4f9fb65bd3d9aa6aeb4fbbf",
+            "source_metadata": {
+                "page": 1,
+                "pages": 1,
+                "per_page": 20000,
+                "total": 10906,
+                "sourceid": "2",
+                "lastupdated": "2026-11-11"
+            },
+            "validation_status": "PASSED"
+        },
+        {
+            "dataset": "world_bank_countries",
+            "provider": "World Bank",
+            "source_url": "https://api.worldbank.org/v2/country",
+            "acquisition_method": "REST API",
+            "filename": "world_bank_countries.json",
+            "format": "JSON",
+            "record_count": 296,
+            "column_count": 18,
+            "file_size_bytes": 113954,
+            "sha256": "ba006d57b1fb243ff5a6d13a9fd1283e0a758ab6750cc4159eebbd454a98b462",
+            "source_metadata": {
+                "page": 1,
+                "pages": 1,
+                "per_page": "500",
+                "total": 296
+            },
+            "validation_status": "PASSED"
+        }
+    ]
+}

@@ -1,0 +1,32 @@
+{
+    "dataset": "world_bank_countries",
+    "layer": "Silver",
+    "input_records": 296,
+    "accepted_records": 37,
+    "excluded_records": 259,
+    "quarantined_records": 0,
+    "acceptance_rate_pct": 12.5,
+    "exclusion_reason": "Outside country scope",
+    "excluded_aggregates": 79,
+    "validation_failures": {},
+    "expected_countries": 37,
+    "matched_countries": 37,
+    "unmatched_countries": 0,
+    "metadata_coverage_pct": 100.0,
+    "unmatched_country_codes": [],
+    "missing_optional_values": {
+        "iso2_code": 0,
+        "wb_region": 0,
+        "income_group": 0,
+        "capital_city": 0,
+        "capital_latitude": 0,
+        "capital_longitude": 0,
+        "lending_type": 0
+    },
+    "invalid_coordinates": {
+        "capital_latitude": 0,
+        "capital_longitude": 0
+    },
+    "reconciliation_status": "PASSED",
+    "output_verification": "PASSED"
+}
