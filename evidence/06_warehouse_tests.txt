@@ -1,0 +1,27 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\SandeepHidella\Projects\eurogrid-intelligence\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\SandeepHidella\Projects\eurogrid-intelligence
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.15.0
+collecting ... collected 17 items
+
+tests/test_warehouse.py::test_table_inventory PASSED                     [  5%]
+tests/test_warehouse.py::test_table_counts[dim_country-37] PASSED        [ 11%]
+tests/test_warehouse.py::test_table_counts[dim_year-41] PASSED           [ 17%]
+tests/test_warehouse.py::test_table_counts[dim_energy_source-20] PASSED  [ 23%]
+tests/test_warehouse.py::test_table_counts[fact_generation-24386] PASSED [ 29%]
+tests/test_warehouse.py::test_table_counts[fact_population-1299] PASSED  [ 35%]
+tests/test_warehouse.py::test_table_counts[agg_country_year_kpis-1299] PASSED [ 41%]
+tests/test_warehouse.py::test_constraint_inventory PASSED                [ 47%]
+tests/test_warehouse.py::test_country_year_coverage PASSED               [ 52%]
+tests/test_warehouse.py::test_generation_scope PASSED                    [ 58%]
+tests/test_warehouse.py::test_all_country_year_kpis PASSED               [ 64%]
+tests/test_warehouse.py::test_missing_category_preservation PASSED       [ 70%]
+tests/test_warehouse.py::test_regional_weighted_renewable_share PASSED   [ 76%]
+tests/test_warehouse.py::test_constraint_rejection[duplicate_primary_key] PASSED [ 82%]
+tests/test_warehouse.py::test_constraint_rejection[invalid_foreign_key] PASSED [ 88%]
+tests/test_warehouse.py::test_constraint_rejection[invalid_year_check] PASSED [ 94%]
+tests/test_warehouse.py::test_constraint_rejection[missing_required_attribute] PASSED [100%]
+
+============================= 17 passed in 0.32s ==============================

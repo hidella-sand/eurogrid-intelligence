@@ -1,0 +1,51 @@
+{
+    "project": "EuroGrid Intelligence",
+    "layer": "Gold",
+    "stage": "Dimension tables",
+    "completed_at_utc": "2026-12-15T20:31:34.982818+00:00",
+    "dimension_count": 3,
+    "total_dimension_records": 98,
+    "excluded_energy_sources": [
+        "Demand",
+        "Net imports"
+    ],
+    "electricity_rows_outside_generation_scope": 2583,
+    "dimensions": {
+        "dim_country": {
+            "primary_key": "iso3_code",
+            "row_count": 37,
+            "null_keys": 0,
+            "duplicate_key_groups": 0,
+            "validation_status": "PASSED",
+            "output_verification": "PASSED"
+        },
+        "dim_year": {
+            "primary_key": "year",
+            "row_count": 41,
+            "null_keys": 0,
+            "duplicate_key_groups": 0,
+            "validation_status": "PASSED",
+            "output_verification": "PASSED"
+        },
+        "dim_energy_source": {
+            "primary_key": "energy_source",
+            "row_count": 20,
+            "null_keys": 0,
+            "duplicate_key_groups": 0,
+            "validation_status": "PASSED",
+            "output_verification": "PASSED"
+        }
+    },
+    "reference_validation": {
+        "missing_electricity_countries": 0,
+        "missing_population_countries": 0,
+        "missing_electricity_years": 0,
+        "missing_population_years": 0,
+        "missing_energy_sources": 0,
+        "invalid_dimension_sources": 0,
+        "missing_country_names": 0,
+        "missing_energy_classifications": 0,
+        "validation_status": "PASSED"
+    },
+    "pipeline_status": "PASSED"
+}

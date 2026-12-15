@@ -1,0 +1,110 @@
+{
+    "project": "EuroGrid Intelligence",
+    "layer": "Gold",
+    "stage": "Persistent analytical warehouse",
+    "completed_at_utc": "2026-12-15T20:31:38.599681+00:00",
+    "database_file": "eurogrid.duckdb",
+    "database_size_bytes": 7352320,
+    "duckdb_version": "2.0.1",
+    "table_count": 6,
+    "total_records": 27082,
+    "tables": {
+        "dim_country": {
+            "expected_records": 37,
+            "parquet_records": 37,
+            "warehouse_records": 37,
+            "reconciliation_status": "PASSED",
+            "data_equality": {
+                "database_only_records": 0,
+                "parquet_only_records": 0,
+                "validation_status": "PASSED"
+            }
+        },
+        "dim_year": {
+            "expected_records": 41,
+            "parquet_records": 41,
+            "warehouse_records": 41,
+            "reconciliation_status": "PASSED",
+            "data_equality": {
+                "database_only_records": 0,
+                "parquet_only_records": 0,
+                "validation_status": "PASSED"
+            }
+        },
+        "dim_energy_source": {
+            "expected_records": 20,
+            "parquet_records": 20,
+            "warehouse_records": 20,
+            "reconciliation_status": "PASSED",
+            "data_equality": {
+                "database_only_records": 0,
+                "parquet_only_records": 0,
+                "validation_status": "PASSED"
+            }
+        },
+        "fact_generation": {
+            "expected_records": 24386,
+            "parquet_records": 24386,
+            "warehouse_records": 24386,
+            "reconciliation_status": "PASSED",
+            "data_equality": {
+                "database_only_records": 0,
+                "parquet_only_records": 0,
+                "validation_status": "PASSED"
+            }
+        },
+        "fact_population": {
+            "expected_records": 1299,
+            "parquet_records": 1299,
+            "warehouse_records": 1299,
+            "reconciliation_status": "PASSED",
+            "data_equality": {
+                "database_only_records": 0,
+                "parquet_only_records": 0,
+                "validation_status": "PASSED"
+            }
+        },
+        "agg_country_year_kpis": {
+            "expected_records": 1299,
+            "parquet_records": 1299,
+            "warehouse_records": 1299,
+            "reconciliation_status": "PASSED",
+            "data_equality": {
+                "database_only_records": 0,
+                "parquet_only_records": 0,
+                "validation_status": "PASSED"
+            }
+        }
+    },
+    "constraints": {
+        "dim_country": {
+            "primary_key_constraints": 1,
+            "foreign_key_constraints": 0
+        },
+        "dim_year": {
+            "primary_key_constraints": 1,
+            "foreign_key_constraints": 0
+        },
+        "dim_energy_source": {
+            "primary_key_constraints": 1,
+            "foreign_key_constraints": 0
+        },
+        "fact_generation": {
+            "primary_key_constraints": 1,
+            "foreign_key_constraints": 3
+        },
+        "fact_population": {
+            "primary_key_constraints": 1,
+            "foreign_key_constraints": 2
+        },
+        "agg_country_year_kpis": {
+            "primary_key_constraints": 1,
+            "foreign_key_constraints": 2
+        }
+    },
+    "primary_key_constraints": 6,
+    "foreign_key_constraints": 7,
+    "persistence_validation": "PASSED",
+    "execution_seconds": 0.93,
+    "pipeline_status": "PASSED"
+}

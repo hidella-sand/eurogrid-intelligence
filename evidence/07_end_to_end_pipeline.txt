@@ -1,0 +1,974 @@
+﻿======================================================================
+EUROGRID INTELLIGENCE - END-TO-END PIPELINE
+======================================================================
+Project root: C:\Users\SandeepHidella\Projects\eurogrid-intelligence
+Planned execution steps: 7
+
+======================================================================
+STEP 1/7: Bronze and Silver processing
+======================================================================
+=================================================================
+EUROGRID INTELLIGENCE - SILVER PIPELINE
+=================================================================
+
+=================================================================
+RUNNING: Bronze integrity verification
+=================================================================
+=================================================================
+EUROGRID INTELLIGENCE - BRONZE PIPELINE
+=================================================================
+
+===== SOURCE AVAILABILITY AND INTEGRITY =====
+Existing source: ember_electricity_yearly.csv
+Checksum verified: ember_electricity_yearly.csv
+Existing source: world_bank_population.json
+Checksum verified: world_bank_population.json
+Existing source: world_bank_countries.json
+Checksum verified: world_bank_countries.json
+
+All source checksums match the baseline.
+
+===== STRUCTURAL VALIDATION =====
+=================================================================
+EUROGRID INTELLIGENCE - BRONZE VALIDATION
+=================================================================
+
+Validating: ember_electricity_yearly.csv
+Provider: Ember
+Records: 27,541
+Columns: 23
+File size: 4,084,671 bytes
+SHA-256: 817c052fe52dc5bc9de1374bdbe63e678162d568b94c3630beffa5c4f2a9496c
+Validation: PASSED
+
+Validating: world_bank_population.json
+Provider: World Bank
+Records: 10,906
+Columns: 10
+File size: 2,192,933 bytes
+SHA-256: f4ae9a0a2bed4cc7b572f5d8a3a3da17621a27d3e4f9fb65bd3d9aa6aeb4fbbf
+Validation: PASSED
+
+Validating: world_bank_countries.json
+Provider: World Bank
+Records: 296
+Columns: 18
+File size: 113,954 bytes
+SHA-256: ba006d57b1fb243ff5a6d13a9fd1283e0a758ab6750cc4159eebbd454a98b462
+Validation: PASSED
+
+=================================================================
+BRONZE VALIDATION SUMMARY
+=================================================================
+Datasets validated: 3
+Total raw records: 38,743
+Total raw bytes: 6,391,558
+Manifest saved: C:\Users\SandeepHidella\Projects\eurogrid-intelligence\data\bronze\ingestion_manifest.json
+
+BRONZE VALIDATION COMPLETED SUCCESSFULLY
+Checksum verified: ember_electricity_yearly.csv
+Checksum verified: world_bank_population.json
+Checksum verified: world_bank_countries.json
+
+=================================================================
+BRONZE PIPELINE COMPLETED SUCCESSFULLY
+=================================================================
+
+Step completed: Bronze integrity verification
+Execution time: 0.805 seconds
+
+=================================================================
+RUNNING: Electricity transformation
+=================================================================
+=================================================================
+EUROGRID - SILVER ELECTRICITY PIPELINE
+=================================================================
+
+Input records: 27,541
+Standardising data types...
+Applying data quality rules...
+Writing Silver and quarantine files...
+
+===== DATA QUALITY REPORT =====
+{
+    "dataset": "ember_electricity",
+    "layer": "Silver",
+    "input_records": 27541,
+    "accepted_records": 26969,
+    "excluded_records": 572,
+    "quarantined_records": 0,
+    "acceptance_rate_pct": 97.92,
+    "exclusion_reason": "Regional aggregates",
+    "validation_failures": {},
+    "missing_optional_values": {
+        "generation_yoy_twh": 785,
+        "generation_yoy_pct": 6056,
+        "source_share_pct": 0,
+        "share_yoy_pp": 785,
+        "emissions_mtco2e": 1299,
+        "emissions_yoy_mtco2e": 2047,
+        "emissions_yoy_pct": 8988,
+        "emissions_share_pct": 1299,
+        "emissions_intensity": 6682
+    },
+    "negative_net_imports_retained": 511,
+    "countries_and_economies": 37,
+    "reconciliation_status": "PASSED",
+    "output_verification": "PASSED"
+}
+
+Silver output: electricity_clean.parquet
+Quarantine output: electricity_rejected.parquet
+Quality report: electricity_quality_report.json
+
+SILVER ELECTRICITY PIPELINE COMPLETED SUCCESSFULLY
+
+Step completed: Electricity transformation
+Execution time: 1.060 seconds
+
+=================================================================
+RUNNING: Population transformation
+=================================================================
+=================================================================
+EUROGRID - SILVER POPULATION PIPELINE
+=================================================================
+
+Input records: 10,906
+Determining country-year scope...
+Required country-year pairs: 1,299
+Standardising population data...
+Applying data quality rules...
+Writing Silver and quarantine files...
+
+===== DATA QUALITY REPORT =====
+{
+    "dataset": "world_bank_population",
+    "layer": "Silver",
+    "input_records": 10906,
+    "accepted_records": 1299,
+    "excluded_records": 9402,
+    "quarantined_records": 205,
+    "acceptance_rate_pct": 11.91,
+    "exclusion_reason": "Outside country-year scope",
+    "validation_failures": {
+        "DQ-02: Missing country code": 205
+    },
+    "countries_and_economies": 37,
+    "expected_country_year_pairs": 1299,
+    "matched_country_year_pairs": 1299,
+    "unmatched_country_year_pairs": 0,
+    "population_coverage_pct": 100.0,
+    "missing_country_year_pairs": [],
+    "reconciliation_status": "PASSED",
+    "output_verification": "PASSED"
+}
+
+Silver output: population_clean.parquet
+Quarantine output: population_rejected.parquet
+Quality report: population_quality_report.json
+
+SILVER POPULATION PIPELINE COMPLETED SUCCESSFULLY
+
+Step completed: Population transformation
+Execution time: 0.962 seconds
+
+=================================================================
+RUNNING: Country metadata transformation
+=================================================================
+=================================================================
+EUROGRID - SILVER COUNTRY METADATA PIPELINE
+=================================================================
+
+Input records: 296
+Determining required country scope...
+Required countries: 37
+Standardising country metadata...
+Applying data quality rules...
+Writing Silver and quarantine files...
+
+===== DATA QUALITY REPORT =====
+{
+    "dataset": "world_bank_countries",
+    "layer": "Silver",
+    "input_records": 296,
+    "accepted_records": 37,
+    "excluded_records": 259,
+    "quarantined_records": 0,
+    "acceptance_rate_pct": 12.5,
+    "exclusion_reason": "Outside country scope",
+    "excluded_aggregates": 79,
+    "validation_failures": {},
+    "expected_countries": 37,
+    "matched_countries": 37,
+    "unmatched_countries": 0,
+    "metadata_coverage_pct": 100.0,
+    "unmatched_country_codes": [],
+    "missing_optional_values": {
+        "iso2_code": 0,
+        "wb_region": 0,
+        "income_group": 0,
+        "capital_city": 0,
+        "capital_latitude": 0,
+        "capital_longitude": 0,
+        "lending_type": 0
+    },
+    "invalid_coordinates": {
+        "capital_latitude": 0,
+        "capital_longitude": 0
+    },
+    "reconciliation_status": "PASSED",
+    "output_verification": "PASSED"
+}
+
+Silver output: countries_clean.parquet
+Quarantine output: countries_rejected.parquet
+Quality report: countries_quality_report.json
+
+SILVER COUNTRY METADATA PIPELINE COMPLETED SUCCESSFULLY
+
+Step completed: Country metadata transformation
+Execution time: 0.864 seconds
+
+===== INDEPENDENT SILVER VALIDATION =====
+
+===== CONSOLIDATED SILVER SUMMARY =====
+{
+    "input_records": 38743,
+    "accepted_records": 28305,
+    "excluded_records": 10233,
+    "quarantined_records": 205,
+    "acceptance_rate_pct": 73.06,
+    "reconciliation_status": "PASSED"
+}
+
+===== BUSINESS KEY VALIDATION =====
+{
+    "electricity": {
+        "business_key": [
+            "iso3_code",
+            "year",
+            "energy_source"
+        ],
+        "null_key_records": 0,
+        "duplicate_key_groups": 0
+    },
+    "population": {
+        "business_key": [
+            "iso3_code",
+            "year"
+        ],
+        "null_key_records": 0,
+        "duplicate_key_groups": 0
+    },
+    "countries": {
+        "business_key": [
+            "iso3_code"
+        ],
+        "null_key_records": 0,
+        "duplicate_key_groups": 0
+    }
+}
+
+===== INTEGRATION VALIDATION =====
+{
+    "required_countries": 37,
+    "matched_countries": 37,
+    "metadata_coverage_pct": 100.0,
+    "required_country_year_pairs": 1299,
+    "matched_country_year_pairs": 1299,
+    "population_coverage_pct": 100.0,
+    "missing_country_codes": [],
+    "missing_population_keys": [],
+    "electricity_rows_before_join": 26969,
+    "electricity_rows_after_join": 26969,
+    "join_cardinality_status": "PASSED",
+    "coverage_status": "PASSED"
+}
+
+Total execution time: 3.783 seconds
+Report saved: silver_quality_report.json
+
+SILVER PIPELINE COMPLETED SUCCESSFULLY
+
+Step status: PASSED
+Execution time: 4.020 seconds
+
+======================================================================
+STEP 2/7: Gold dimension construction
+======================================================================
+=================================================================
+EUROGRID - GOLD DIMENSION PIPELINE
+=================================================================
+
+Silver pipeline status: PASSED
+
+===== BUILDING DIMENSIONS =====
+Created: dim_country
+Created: dim_year
+Created: dim_energy_source
+
+===== PRIMARY KEY VALIDATION =====
+
+===== REFERENCE VALIDATION =====
+
+===== PARQUET EXPORT =====
+Exported: dim_country.parquet
+Exported: dim_year.parquet
+Exported: dim_energy_source.parquet
+
+===== DIMENSION QUALITY REPORT =====
+{
+    "project": "EuroGrid Intelligence",
+    "layer": "Gold",
+    "stage": "Dimension tables",
+    "completed_at_utc": "2026-12-15T20:31:34.982818+00:00",
+    "dimension_count": 3,
+    "total_dimension_records": 98,
+    "excluded_energy_sources": [
+        "Demand",
+        "Net imports"
+    ],
+    "electricity_rows_outside_generation_scope": 2583,
+    "dimensions": {
+        "dim_country": {
+            "primary_key": "iso3_code",
+            "row_count": 37,
+            "null_keys": 0,
+            "duplicate_key_groups": 0,
+            "validation_status": "PASSED",
+            "output_verification": "PASSED"
+        },
+        "dim_year": {
+            "primary_key": "year",
+            "row_count": 41,
+            "null_keys": 0,
+            "duplicate_key_groups": 0,
+            "validation_status": "PASSED",
+            "output_verification": "PASSED"
+        },
+        "dim_energy_source": {
+            "primary_key": "energy_source",
+            "row_count": 20,
+            "null_keys": 0,
+            "duplicate_key_groups": 0,
+            "validation_status": "PASSED",
+            "output_verification": "PASSED"
+        }
+    },
+    "reference_validation": {
+        "missing_electricity_countries": 0,
+        "missing_population_countries": 0,
+        "missing_electricity_years": 0,
+        "missing_population_years": 0,
+        "missing_energy_sources": 0,
+        "invalid_dimension_sources": 0,
+        "missing_country_names": 0,
+        "missing_energy_classifications": 0,
+        "validation_status": "PASSED"
+    },
+    "pipeline_status": "PASSED"
+}
+
+Report saved: dimensions_quality_report.json
+
+GOLD DIMENSION PIPELINE COMPLETED SUCCESSFULLY
+
+Step status: PASSED
+Execution time: 0.390 seconds
+
+======================================================================
+STEP 3/7: Gold fact construction
+======================================================================
+=================================================================
+EUROGRID - GOLD FACT TABLE PIPELINE
+=================================================================
+
+Silver pipeline status: PASSED
+Dimension pipeline status: PASSED
+
+===== LOADING INPUTS =====
+
+===== BUILDING FACT TABLES =====
+Created: fact_generation
+Created: fact_population
+
+===== PRIMARY KEY VALIDATION =====
+
+===== FOREIGN KEY VALIDATION =====
+
+===== RECORD RECONCILIATION =====
+
+===== MEASURE VALIDATION =====
+
+===== PARQUET EXPORT =====
+Exported: fact_generation.parquet
+Exported: fact_population.parquet
+
+===== FACT TABLE QUALITY REPORT =====
+{
+    "project": "EuroGrid Intelligence",
+    "layer": "Gold",
+    "stage": "Fact tables",
+    "completed_at_utc": "2026-12-15T20:31:35.414280+00:00",
+    "fact_table_count": 2,
+    "total_fact_records": 25685,
+    "excluded_energy_sources": [
+        "Demand",
+        "Net imports"
+    ],
+    "facts": {
+        "fact_generation": {
+            "primary_key": [
+                "iso3_code",
+                "year",
+                "energy_source"
+            ],
+            "row_count": 24386,
+            "null_keys": 0,
+            "duplicate_key_groups": 0,
+            "validation_status": "PASSED",
+            "output_verification": "PASSED"
+        },
+        "fact_population": {
+            "primary_key": [
+                "iso3_code",
+                "year"
+            ],
+            "row_count": 1299,
+            "null_keys": 0,
+            "duplicate_key_groups": 0,
+            "validation_status": "PASSED",
+            "output_verification": "PASSED"
+        }
+    },
+    "foreign_key_validation": {
+        "fact_generation_to_dim_country": {
+            "foreign_key": "iso3_code",
+            "missing_references": 0,
+            "validation_status": "PASSED"
+        },
+        "fact_generation_to_dim_year": {
+            "foreign_key": "year",
+            "missing_references": 0,
+            "validation_status": "PASSED"
+        },
+        "fact_generation_to_dim_energy_source": {
+            "foreign_key": "energy_source",
+            "missing_references": 0,
+            "validation_status": "PASSED"
+        },
+        "fact_population_to_dim_country": {
+            "foreign_key": "iso3_code",
+            "missing_references": 0,
+            "validation_status": "PASSED"
+        },
+        "fact_population_to_dim_year": {
+            "foreign_key": "year",
+            "missing_references": 0,
+            "validation_status": "PASSED"
+        }
+    },
+    "reconciliation": {
+        "electricity_input_records": 26969,
+        "generation_fact_records": 24386,
+        "excluded_non_generation_records": 2583,
+        "population_input_records": 1299,
+        "population_fact_records": 1299,
+        "reconciliation_status": "PASSED"
+    },
+    "measure_validation": {
+        "invalid_generation_values": 0,
+        "invalid_population_values": 0,
+        "excluded_sources_in_generation": 0,
+        "missing_population_references": 0,
+        "validation_status": "PASSED"
+    },
+    "missing_optional_values": {
+        "emissions_mtco2e": 0,
+        "emissions_intensity": 5314,
+        "source_share_pct": 0
+    },
+    "pipeline_status": "PASSED"
+}
+
+Report saved: facts_quality_report.json
+
+GOLD FACT TABLE PIPELINE COMPLETED SUCCESSFULLY
+
+Step status: PASSED
+Execution time: 0.431 seconds
+
+======================================================================
+STEP 4/7: Business KPI calculation
+======================================================================
+=================================================================
+EUROGRID - GOLD BUSINESS KPI PIPELINE
+=================================================================
+
+Fact table pipeline status: PASSED
+
+===== LOADING FACT TABLES =====
+Loaded: fact_generation (24,386 rows)
+Loaded: fact_population (1,299 rows)
+
+===== COUNTRY-YEAR AGGREGATION =====
+Created: generation_summary
+Created: agg_country_year_kpis
+
+===== STRUCTURAL VALIDATION =====
+
+===== SOURCE VALUE VALIDATION =====
+
+===== KPI MEASURE VALIDATION =====
+
+===== GERMANY KPI PREVIEW =====
+iso3_code  year  generation_twh  renewable_pct  fossil_pct  kwh_per_person  carbon_intensity
+      DEU  2000          568.95           6.22       63.97         6920.56            573.15
+      DEU  2010          624.21          16.89       60.59         7633.08            516.65
+      DEU  2020          566.75          44.37       44.27         6815.10            355.63
+      DEU  2025          497.04          58.46       41.54         5953.14            334.12
+
+===== STUDY REGION KPI PREVIEW =====
+ year  country_year_records  generation_coverage  generation_twh  renewable_pct  fossil_pct  kwh_per_person  carbon_intensity
+ 2000                    36                   36         3556.25          18.42       52.09         5641.31            415.71
+ 2010                    37                   37         3987.59          23.29       50.83         6110.08            383.14
+ 2020                    37                   37         3805.49          40.76       37.33         5678.44            274.99
+ 2025                    36                   36         3736.75          49.86       31.20         5885.51            233.30
+
+Regional KPI coverage by year:
+ year  country_year_records  renewable_contributors  fossil_contributors  per_capita_contributors  intensity_contributors
+ 2000                    36                      36                   36                       36                      36
+ 2010                    37                      37                   37                       37                      37
+ 2020                    37                      37                   37                       37                      37
+ 2025                    36                      36                   36                       36                      36
+
+Exported: agg_country_year_kpis.parquet
+
+===== KPI QUALITY REPORT =====
+{
+    "project": "EuroGrid Intelligence",
+    "layer": "Gold",
+    "stage": "Business KPIs",
+    "completed_at_utc": "2026-12-15T20:31:36.348363+00:00",
+    "table": "agg_country_year_kpis",
+    "grain": "One country per reporting year",
+    "primary_key": [
+        "iso3_code",
+        "year"
+    ],
+    "primary_kpi_count": 5,
+    "structure_validation": {
+        "expected_country_year_rows": 1299,
+        "actual_country_year_rows": 1299,
+        "countries_and_economies": 37,
+        "null_keys": 0,
+        "duplicate_key_groups": 0,
+        "missing_population_references": 0,
+        "validation_status": "PASSED"
+    },
+    "source_value_validation": {
+        "total_generation_twh": 0,
+        "renewable_generation_twh": 0,
+        "fossil_generation_twh": 0,
+        "nuclear_generation_twh": 0,
+        "total_emissions_mtco2e": 0,
+        "population": 0,
+        "validation_status": "PASSED"
+    },
+    "measure_validation": {
+        "invalid_total_generation": 0,
+        "invalid_population": 0,
+        "invalid_renewable_share": 0,
+        "invalid_fossil_share": 0,
+        "invalid_generation_per_capita": 0,
+        "invalid_emissions_intensity": 0,
+        "incorrect_zero_denominator_handling": 0,
+        "validation_status": "PASSED"
+    },
+    "measurement_coverage": {
+        "total_generation_twh": {
+            "available_records": 1299,
+            "missing_records": 0,
+            "coverage_pct": 100.0
+        },
+        "renewable_generation_twh": {
+            "available_records": 1294,
+            "missing_records": 5,
+            "coverage_pct": 99.62
+        },
+        "fossil_generation_twh": {
+            "available_records": 1299,
+            "missing_records": 0,
+            "coverage_pct": 100.0
+        },
+        "nuclear_generation_twh": {
+            "available_records": 1280,
+            "missing_records": 19,
+            "coverage_pct": 98.54
+        },
+        "total_emissions_mtco2e": {
+            "available_records": 1299,
+            "missing_records": 0,
+            "coverage_pct": 100.0
+        },
+        "population": {
+            "available_records": 1299,
+            "missing_records": 0,
+            "coverage_pct": 100.0
+        },
+        "renewable_share_pct": {
+            "available_records": 1294,
+            "missing_records": 5,
+            "coverage_pct": 99.62
+        },
+        "fossil_share_pct": {
+            "available_records": 1299,
+            "missing_records": 0,
+            "coverage_pct": 100.0
+        },
+        "generation_per_capita_kwh": {
+            "available_records": 1299,
+            "missing_records": 0,
+            "coverage_pct": 100.0
+        },
+        "emissions_intensity": {
+            "available_records": 1299,
+            "missing_records": 0,
+            "coverage_pct": 100.0
+        }
+    },
+    "source_anomalies": {
+        "renewable_share_outside_range": 0,
+        "fossil_share_outside_range": 0,
+        "combined_share_above_100": 77,
+        "zero_total_generation": 0
+    },
+    "output": {
+        "row_count": 1299,
+        "file_size_bytes": 65896,
+        "output_verification": "PASSED"
+    },
+    "pipeline_status": "PASSED"
+}
+
+Report saved: kpis_quality_report.json
+
+GOLD BUSINESS KPI PIPELINE COMPLETED SUCCESSFULLY
+
+Step status: PASSED
+Execution time: 0.972 seconds
+
+======================================================================
+STEP 5/7: KPI anomaly investigation
+======================================================================
+=================================================================
+EUROGRID - GOLD KPI ANOMALY AUDIT
+=================================================================
+
+===== ANOMALY CLASSIFICATION =====
+                 anomaly_class  records
+          Floating-point level       74
+Requires further investigation        3
+
+===== ANOMALY SEVERITY =====
+ anomaly_count  affected_countries  max_excess_twh  max_excess_pp  mean_excess_pp
+            77                  21           0.001       0.016295        0.000259
+
+Anomaly count reconciliation: PASSED
+
+===== TOP 15 ANOMALIES =====
+iso3_code  year  total_generation_twh  renewable_generation_twh  fossil_generation_twh  combined_pct  excess_twh                  anomaly_class
+      EST  2025                 6.137                     3.671                  2.467    100.016295       0.001 Requires further investigation
+      DNK  2025                33.181                    30.439                  2.743    100.003014       0.001 Requires further investigation
+      NOR  2025               161.047                   159.432                  1.616    100.000621       0.001 Requires further investigation
+      IRL  2020                32.160                    13.650                 18.510    100.000000       0.000           Floating-point level
+      MLT  2013                 2.260                     0.040                  2.220    100.000000       0.000           Floating-point level
+      AUT  2010                67.820                    44.990                 22.830    100.000000       0.000           Floating-point level
+      BIH  2007                11.780                     3.990                  7.790    100.000000       0.000           Floating-point level
+      CYP  2018                 5.060                     0.480                  4.580    100.000000       0.000           Floating-point level
+      CYP  2024                 5.776                     1.376                  4.400    100.000000       0.000           Floating-point level
+      DNK  2005                36.080                     9.800                 26.280    100.000000       0.000           Floating-point level
+      DNK  2006                45.440                     9.190                 36.250    100.000000       0.000           Floating-point level
+      DNK  2008                36.480                    10.100                 26.380    100.000000       0.000           Floating-point level
+      DNK  2017                30.900                    21.800                  9.100    100.000000       0.000           Floating-point level
+      DNK  2020                28.580                    23.450                  5.130    100.000000       0.000           Floating-point level
+      EST  1997                 9.220                     0.010                  9.210    100.000000       0.000           Floating-point level
+
+===== PUBLISHED SOURCE SHARE COMPARISON =====
+iso3_code  year  calculated_combined_pct  published_combined_pct
+      EST  2025               100.016295                 100.009
+      DNK  2025               100.003014                 100.002
+      NOR  2025               100.000621                 100.000
+      MLT  2013               100.000000                 100.000
+      IRL  2020               100.000000                 100.000
+      EST  1997               100.000000                 100.000
+      CYP  2024               100.000000                 100.001
+      AUT  2010               100.000000                 100.000
+      BIH  2007               100.000000                 100.000
+      CYP  2018               100.000000                 100.000
+      DNK  2005               100.000000                 100.000
+      DNK  2008               100.000000                 100.000
+      DNK  2020               100.000000                 100.000
+      DNK  2006               100.000000                 100.000
+      DNK  2017               100.000000                 100.000
+
+===== MISSING GENERATION CATEGORIES =====
+iso3_code  year  missing_renewable  missing_nuclear
+      BIH  2000              False             True
+      BIH  2001              False             True
+      BIH  2002              False             True
+      BIH  2003              False             True
+      BIH  2004              False             True
+      BIH  2005              False             True
+      BIH  2006              False             True
+      BIH  2007              False             True
+      BIH  2008              False             True
+      BIH  2009              False             True
+      BIH  2010              False             True
+      BIH  2011              False             True
+      BIH  2012              False             True
+      BIH  2013              False             True
+      DEU  1985               True             True
+      DEU  1986               True             True
+      DEU  1987               True             True
+      DEU  1988               True             True
+      DEU  1989               True             True
+
+===== COMPLETE GENERATION MIX CHECK =====
+ complete_mix_records  max_absolute_difference_twh  above_rounding_tolerance
+                 1280                        0.001                         0
+
+Audit saved: kpi_share_anomalies.csv
+Original Gold data was not modified.
+
+KPI ANOMALY INVESTIGATION COMPLETED SUCCESSFULLY
+
+Step status: PASSED
+Execution time: 0.915 seconds
+
+======================================================================
+STEP 6/7: Persistent DuckDB warehouse
+======================================================================
+=================================================================
+EUROGRID - PERSISTENT DUCKDB WAREHOUSE
+=================================================================
+All required Gold inputs exist.
+
+===== SCHEMA CREATION =====
+Warehouse SQL schema created.
+
+===== TABLE LOADING =====
+Loaded: dim_country (37 records)
+Loaded: dim_year (41 records)
+Loaded: dim_energy_source (20 records)
+Loaded: fact_generation (24,386 records)
+Loaded: fact_population (1,299 records)
+Loaded: agg_country_year_kpis (1,299 records)
+
+===== DATA EQUALITY =====
+dim_country: PASSED
+dim_year: PASSED
+dim_energy_source: PASSED
+fact_generation: PASSED
+fact_population: PASSED
+agg_country_year_kpis: PASSED
+
+===== CONSTRAINT VALIDATION =====
+           table_name constraint_type  constraint_count
+agg_country_year_kpis           CHECK                 2
+agg_country_year_kpis     FOREIGN KEY                 2
+agg_country_year_kpis        NOT NULL                 3
+agg_country_year_kpis     PRIMARY KEY                 1
+          dim_country        NOT NULL                 2
+          dim_country     PRIMARY KEY                 1
+    dim_energy_source        NOT NULL                 3
+    dim_energy_source     PRIMARY KEY                 1
+             dim_year           CHECK                 1
+             dim_year        NOT NULL                 2
+             dim_year     PRIMARY KEY                 1
+      fact_generation           CHECK                 1
+      fact_generation     FOREIGN KEY                 3
+      fact_generation        NOT NULL                 4
+      fact_generation     PRIMARY KEY                 1
+      fact_population           CHECK                 1
+      fact_population     FOREIGN KEY                 2
+      fact_population        NOT NULL                 3
+      fact_population     PRIMARY KEY                 1
+
+===== PERSISTENCE VERIFICATION =====
+Database reopened successfully.
+
+===== WAREHOUSE BUILD REPORT =====
+{
+    "project": "EuroGrid Intelligence",
+    "layer": "Gold",
+    "stage": "Persistent analytical warehouse",
+    "completed_at_utc": "2026-12-15T20:31:38.599681+00:00",
+    "database_file": "eurogrid.duckdb",
+    "database_size_bytes": 7352320,
+    "duckdb_version": "2.0.1",
+    "table_count": 6,
+    "total_records": 27082,
+    "tables": {
+        "dim_country": {
+            "expected_records": 37,
+            "parquet_records": 37,
+            "warehouse_records": 37,
+            "reconciliation_status": "PASSED",
+            "data_equality": {
+                "database_only_records": 0,
+                "parquet_only_records": 0,
+                "validation_status": "PASSED"
+            }
+        },
+        "dim_year": {
+            "expected_records": 41,
+            "parquet_records": 41,
+            "warehouse_records": 41,
+            "reconciliation_status": "PASSED",
+            "data_equality": {
+                "database_only_records": 0,
+                "parquet_only_records": 0,
+                "validation_status": "PASSED"
+            }
+        },
+        "dim_energy_source": {
+            "expected_records": 20,
+            "parquet_records": 20,
+            "warehouse_records": 20,
+            "reconciliation_status": "PASSED",
+            "data_equality": {
+                "database_only_records": 0,
+                "parquet_only_records": 0,
+                "validation_status": "PASSED"
+            }
+        },
+        "fact_generation": {
+            "expected_records": 24386,
+            "parquet_records": 24386,
+            "warehouse_records": 24386,
+            "reconciliation_status": "PASSED",
+            "data_equality": {
+                "database_only_records": 0,
+                "parquet_only_records": 0,
+                "validation_status": "PASSED"
+            }
+        },
+        "fact_population": {
+            "expected_records": 1299,
+            "parquet_records": 1299,
+            "warehouse_records": 1299,
+            "reconciliation_status": "PASSED",
+            "data_equality": {
+                "database_only_records": 0,
+                "parquet_only_records": 0,
+                "validation_status": "PASSED"
+            }
+        },
+        "agg_country_year_kpis": {
+            "expected_records": 1299,
+            "parquet_records": 1299,
+            "warehouse_records": 1299,
+            "reconciliation_status": "PASSED",
+            "data_equality": {
+                "database_only_records": 0,
+                "parquet_only_records": 0,
+                "validation_status": "PASSED"
+            }
+        }
+    },
+    "constraints": {
+        "dim_country": {
+            "primary_key_constraints": 1,
+            "foreign_key_constraints": 0
+        },
+        "dim_year": {
+            "primary_key_constraints": 1,
+            "foreign_key_constraints": 0
+        },
+        "dim_energy_source": {
+            "primary_key_constraints": 1,
+            "foreign_key_constraints": 0
+        },
+        "fact_generation": {
+            "primary_key_constraints": 1,
+            "foreign_key_constraints": 3
+        },
+        "fact_population": {
+            "primary_key_constraints": 1,
+            "foreign_key_constraints": 2
+        },
+        "agg_country_year_kpis": {
+            "primary_key_constraints": 1,
+            "foreign_key_constraints": 2
+        }
+    },
+    "primary_key_constraints": 6,
+    "foreign_key_constraints": 7,
+    "persistence_validation": "PASSED",
+    "execution_seconds": 0.93,
+    "pipeline_status": "PASSED"
+}
+
+Database: eurogrid.duckdb
+Report: warehouse_build_report.json
+
+PERSISTENT DUCKDB WAREHOUSE COMPLETED SUCCESSFULLY
+
+Step status: PASSED
+Execution time: 1.327 seconds
+
+======================================================================
+STEP 7/7: Independent warehouse testing
+======================================================================
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\SandeepHidella\Projects\eurogrid-intelligence\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\SandeepHidella\Projects\eurogrid-intelligence
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.15.0
+collecting ... collected 17 items
+
+tests/test_warehouse.py::test_table_inventory PASSED                     [  5%]
+tests/test_warehouse.py::test_table_counts[dim_country-37] PASSED        [ 11%]
+tests/test_warehouse.py::test_table_counts[dim_year-41] PASSED           [ 17%]
+tests/test_warehouse.py::test_table_counts[dim_energy_source-20] PASSED  [ 23%]
+tests/test_warehouse.py::test_table_counts[fact_generation-24386] PASSED [ 29%]
+tests/test_warehouse.py::test_table_counts[fact_population-1299] PASSED  [ 35%]
+tests/test_warehouse.py::test_table_counts[agg_country_year_kpis-1299] PASSED [ 41%]
+tests/test_warehouse.py::test_constraint_inventory PASSED                [ 47%]
+tests/test_warehouse.py::test_country_year_coverage PASSED               [ 52%]
+tests/test_warehouse.py::test_generation_scope PASSED                    [ 58%]
+tests/test_warehouse.py::test_all_country_year_kpis PASSED               [ 64%]
+tests/test_warehouse.py::test_missing_category_preservation PASSED       [ 70%]
+tests/test_warehouse.py::test_regional_weighted_renewable_share PASSED   [ 76%]
+tests/test_warehouse.py::test_constraint_rejection[duplicate_primary_key] PASSED [ 82%]
+tests/test_warehouse.py::test_constraint_rejection[invalid_foreign_key] PASSED [ 88%]
+tests/test_warehouse.py::test_constraint_rejection[invalid_year_check] PASSED [ 94%]
+tests/test_warehouse.py::test_constraint_rejection[missing_required_attribute] PASSED [100%]
+
+============================= 17 passed in 0.30s ==============================
+
+Step status: PASSED
+Execution time: 0.776 seconds
+
+======================================================================
+END-TO-END PIPELINE SUMMARY
+======================================================================
+1. Bronze and Silver processing: PASSED (4.020s)
+2. Gold dimension construction: PASSED (0.390s)
+3. Gold fact construction: PASSED (0.431s)
+4. Business KPI calculation: PASSED (0.972s)
+5. KPI anomaly investigation: PASSED (0.915s)
+6. Persistent DuckDB warehouse: PASSED (1.327s)
+7. Independent warehouse testing: PASSED (0.776s)
+
+Total steps: 7
+Passed steps: 7
+Failed steps: 0
+Unfinished steps: 0
+Total execution time: 8.831 seconds
+Pipeline status: PASSED
+Report saved: pipeline_run_report.json
+
+END-TO-END PIPELINE COMPLETED SUCCESSFULLY

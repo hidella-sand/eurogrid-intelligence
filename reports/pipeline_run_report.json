@@ -1,0 +1,110 @@
+{
+    "project": "EuroGrid Intelligence",
+    "pipeline": "Bronze-Silver-Gold",
+    "started_at_utc": "2026-12-15T20:31:30.596512+00:00",
+    "completed_at_utc": "2026-12-15T20:31:39.425713+00:00",
+    "total_steps": 7,
+    "completed_steps": 7,
+    "passed_steps": 7,
+    "failed_steps": 0,
+    "unfinished_steps": 0,
+    "total_execution_seconds": 8.831,
+    "pipeline_status": "PASSED",
+    "error_message": null,
+    "steps": [
+        {
+            "step_number": 1,
+            "step_name": "Bronze and Silver processing",
+            "command": [
+                "python",
+                "src/transformation/run_silver.py"
+            ],
+            "started_at_utc": "2026-12-15T20:31:30.596512+00:00",
+            "completed_at_utc": "2026-12-15T20:31:34.616473+00:00",
+            "execution_seconds": 4.02,
+            "exit_code": 0,
+            "status": "PASSED"
+        },
+        {
+            "step_number": 2,
+            "step_name": "Gold dimension construction",
+            "command": [
+                "python",
+                "src/warehouse/build_dimensions.py"
+            ],
+            "started_at_utc": "2026-12-15T20:31:34.616473+00:00",
+            "completed_at_utc": "2026-12-15T20:31:35.006818+00:00",
+            "execution_seconds": 0.39,
+            "exit_code": 0,
+            "status": "PASSED"
+        },
+        {
+            "step_number": 3,
+            "step_name": "Gold fact construction",
+            "command": [
+                "python",
+                "src/warehouse/build_facts.py"
+            ],
+            "started_at_utc": "2026-12-15T20:31:35.006818+00:00",
+            "completed_at_utc": "2026-12-15T20:31:35.437611+00:00",
+            "execution_seconds": 0.431,
+            "exit_code": 0,
+            "status": "PASSED"
+        },
+        {
+            "step_number": 4,
+            "step_name": "Business KPI calculation",
+            "command": [
+                "python",
+                "src/warehouse/build_kpis.py"
+            ],
+            "started_at_utc": "2026-12-15T20:31:35.437611+00:00",
+            "completed_at_utc": "2026-12-15T20:31:36.408923+00:00",
+            "execution_seconds": 0.972,
+            "exit_code": 0,
+            "status": "PASSED"
+        },
+        {
+            "step_number": 5,
+            "step_name": "KPI anomaly investigation",
+            "command": [
+                "python",
+                "src/warehouse/audit_kpis.py"
+            ],
+            "started_at_utc": "2026-12-15T20:31:36.408923+00:00",
+            "completed_at_utc": "2026-12-15T20:31:37.323965+00:00",
+            "execution_seconds": 0.915,
+            "exit_code": 0,
+            "status": "PASSED"
+        },
+        {
+            "step_number": 6,
+            "step_name": "Persistent DuckDB warehouse",
+            "command": [
+                "python",
+                "src/warehouse/build_warehouse.py"
+            ],
+            "started_at_utc": "2026-12-15T20:31:37.323965+00:00",
+            "completed_at_utc": "2026-12-15T20:31:38.650714+00:00",
+            "execution_seconds": 1.327,
+            "exit_code": 0,
+            "status": "PASSED"
+        },
+        {
+            "step_number": 7,
+            "step_name": "Independent warehouse testing",
+            "command": [
+                "python",
+                "-m",
+                "pytest",
+                "tests/test_warehouse.py",
+                "-v"
+            ],
+            "started_at_utc": "2026-12-15T20:31:38.650714+00:00",
+            "completed_at_utc": "2026-12-15T20:31:39.425713+00:00",
+            "execution_seconds": 0.776,
+            "exit_code": 0,
+            "status": "PASSED"
+        }
+    ]
+}

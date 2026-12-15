@@ -1,0 +1,85 @@
+{
+    "project": "EuroGrid Intelligence",
+    "layer": "Gold",
+    "stage": "Fact tables",
+    "completed_at_utc": "2026-12-15T20:31:35.414280+00:00",
+    "fact_table_count": 2,
+    "total_fact_records": 25685,
+    "excluded_energy_sources": [
+        "Demand",
+        "Net imports"
+    ],
+    "facts": {
+        "fact_generation": {
+            "primary_key": [
+                "iso3_code",
+                "year",
+                "energy_source"
+            ],
+            "row_count": 24386,
+            "null_keys": 0,
+            "duplicate_key_groups": 0,
+            "validation_status": "PASSED",
+            "output_verification": "PASSED"
+        },
+        "fact_population": {
+            "primary_key": [
+                "iso3_code",
+                "year"
+            ],
+            "row_count": 1299,
+            "null_keys": 0,
+            "duplicate_key_groups": 0,
+            "validation_status": "PASSED",
+            "output_verification": "PASSED"
+        }
+    },
+    "foreign_key_validation": {
+        "fact_generation_to_dim_country": {
+            "foreign_key": "iso3_code",
+            "missing_references": 0,
+            "validation_status": "PASSED"
+        },
+        "fact_generation_to_dim_year": {
+            "foreign_key": "year",
+            "missing_references": 0,
+            "validation_status": "PASSED"
+        },
+        "fact_generation_to_dim_energy_source": {
+            "foreign_key": "energy_source",
+            "missing_references": 0,
+            "validation_status": "PASSED"
+        },
+        "fact_population_to_dim_country": {
+            "foreign_key": "iso3_code",
+            "missing_references": 0,
+            "validation_status": "PASSED"
+        },
+        "fact_population_to_dim_year": {
+            "foreign_key": "year",
+            "missing_references": 0,
+            "validation_status": "PASSED"
+        }
+    },
+    "reconciliation": {
+        "electricity_input_records": 26969,
+        "generation_fact_records": 24386,
+        "excluded_non_generation_records": 2583,
+        "population_input_records": 1299,
+        "population_fact_records": 1299,
+        "reconciliation_status": "PASSED"
+    },
+    "measure_validation": {
+        "invalid_generation_values": 0,
+        "invalid_population_values": 0,
+        "excluded_sources_in_generation": 0,
+        "missing_population_references": 0,
+        "validation_status": "PASSED"
+    },
+    "missing_optional_values": {
+        "emissions_mtco2e": 0,
+        "emissions_intensity": 5314,
+        "source_share_pct": 0
+    },
+    "pipeline_status": "PASSED"
+}

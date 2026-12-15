@@ -1,0 +1,105 @@
+{
+    "project": "EuroGrid Intelligence",
+    "layer": "Gold",
+    "stage": "Business KPIs",
+    "completed_at_utc": "2026-12-15T20:31:36.348363+00:00",
+    "table": "agg_country_year_kpis",
+    "grain": "One country per reporting year",
+    "primary_key": [
+        "iso3_code",
+        "year"
+    ],
+    "primary_kpi_count": 5,
+    "structure_validation": {
+        "expected_country_year_rows": 1299,
+        "actual_country_year_rows": 1299,
+        "countries_and_economies": 37,
+        "null_keys": 0,
+        "duplicate_key_groups": 0,
+        "missing_population_references": 0,
+        "validation_status": "PASSED"
+    },
+    "source_value_validation": {
+        "total_generation_twh": 0,
+        "renewable_generation_twh": 0,
+        "fossil_generation_twh": 0,
+        "nuclear_generation_twh": 0,
+        "total_emissions_mtco2e": 0,
+        "population": 0,
+        "validation_status": "PASSED"
+    },
+    "measure_validation": {
+        "invalid_total_generation": 0,
+        "invalid_population": 0,
+        "invalid_renewable_share": 0,
+        "invalid_fossil_share": 0,
+        "invalid_generation_per_capita": 0,
+        "invalid_emissions_intensity": 0,
+        "incorrect_zero_denominator_handling": 0,
+        "validation_status": "PASSED"
+    },
+    "measurement_coverage": {
+        "total_generation_twh": {
+            "available_records": 1299,
+            "missing_records": 0,
+            "coverage_pct": 100.0
+        },
+        "renewable_generation_twh": {
+            "available_records": 1294,
+            "missing_records": 5,
+            "coverage_pct": 99.62
+        },
+        "fossil_generation_twh": {
+            "available_records": 1299,
+            "missing_records": 0,
+            "coverage_pct": 100.0
+        },
+        "nuclear_generation_twh": {
+            "available_records": 1280,
+            "missing_records": 19,
+            "coverage_pct": 98.54
+        },
+        "total_emissions_mtco2e": {
+            "available_records": 1299,
+            "missing_records": 0,
+            "coverage_pct": 100.0
+        },
+        "population": {
+            "available_records": 1299,
+            "missing_records": 0,
+            "coverage_pct": 100.0
+        },
+        "renewable_share_pct": {
+            "available_records": 1294,
+            "missing_records": 5,
+            "coverage_pct": 99.62
+        },
+        "fossil_share_pct": {
+            "available_records": 1299,
+            "missing_records": 0,
+            "coverage_pct": 100.0
+        },
+        "generation_per_capita_kwh": {
+            "available_records": 1299,
+            "missing_records": 0,
+            "coverage_pct": 100.0
+        },
+        "emissions_intensity": {
+            "available_records": 1299,
+            "missing_records": 0,
+            "coverage_pct": 100.0
+        }
+    },
+    "source_anomalies": {
+        "renewable_share_outside_range": 0,
+        "fossil_share_outside_range": 0,
+        "combined_share_above_100": 77,
+        "zero_total_generation": 0
+    },
+    "output": {
+        "row_count": 1299,
+        "file_size_bytes": 65896,
+        "output_verification": "PASSED"
+    },
+    "pipeline_status": "PASSED"
+}
