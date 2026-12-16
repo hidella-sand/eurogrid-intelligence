@@ -246,3 +246,5 @@ __marimo__/
 *.pem
 *.key
 
+
+/data/benchmark/

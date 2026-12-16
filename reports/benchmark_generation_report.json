@@ -1,0 +1,73 @@
+{
+    "project": "EuroGrid Intelligence",
+    "stage": "Synthetic benchmark data generation",
+    "source": "data/gold/fact_generation.parquet",
+    "base_records": 24386,
+    "generation_method": "Deterministic SQL CROSS JOIN",
+    "synthetic_data": true,
+    "duckdb_version": "2.0.1",
+    "threads": 4,
+    "memory_limit": "2GB",
+    "workloads": [
+        {
+            "scale_factor": 1,
+            "expected_records": 24386,
+            "actual_records": 24386,
+            "replica_count": 1,
+            "file_name": "generation_1x.parquet",
+            "file_size_bytes": 255351,
+            "file_size_mib": 0.244,
+            "generation_seconds": 0.023,
+            "compression": "ZSTD",
+            "row_count_validation": "PASSED",
+            "replica_validation": "PASSED",
+            "status": "PASSED"
+        },
+        {
+            "scale_factor": 10,
+            "expected_records": 243860,
+            "actual_records": 243860,
+            "replica_count": 10,
+            "file_name": "generation_10x.parquet",
+            "file_size_bytes": 510316,
+            "file_size_mib": 0.487,
+            "generation_seconds": 0.073,
+            "compression": "ZSTD",
+            "row_count_validation": "PASSED",
+            "replica_validation": "PASSED",
+            "status": "PASSED"
+        },
+        {
+            "scale_factor": 100,
+            "expected_records": 2438600,
+            "actual_records": 2438600,
+            "replica_count": 100,
+            "file_name": "generation_100x.parquet",
+            "file_size_bytes": 1200763,
+            "file_size_mib": 1.145,
+            "generation_seconds": 0.649,
+            "compression": "ZSTD",
+            "row_count_validation": "PASSED",
+            "replica_validation": "PASSED",
+            "status": "PASSED"
+        },
+        {
+            "scale_factor": 1000,
+            "expected_records": 24386000,
+            "actual_records": 24386000,
+            "replica_count": 1000,
+            "file_name": "generation_1000x.parquet",
+            "file_size_bytes": 9854425,
+            "file_size_mib": 9.398,
+            "generation_seconds": 6.223,
+            "compression": "ZSTD",
+            "row_count_validation": "PASSED",
+            "replica_validation": "PASSED",
+            "status": "PASSED"
+        }
+    ],
+    "total_generated_records": 27092846,
+    "total_file_size_bytes": 11820855,
+    "total_execution_seconds": 7.193,
+    "pipeline_status": "PASSED"
+}

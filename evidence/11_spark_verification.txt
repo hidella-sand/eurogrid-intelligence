@@ -1,0 +1,108 @@
+﻿docker : WARNING: Using incubator modules: jdk.incubator.vector
+At line:1 char:16
++ $sparkOutput = docker run --rm `
++                ~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: Using ...ncubator.vector:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/16 12:02:13 INFO SparkContext: Running Spark version 4.0.1
+26/12/16 12:02:13 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/16 12:02:13 INFO SparkContext: Java version 17.0.16
+26/12/16 12:02:13 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/16 12:02:13 INFO ResourceUtils: ==============================================================
+26/12/16 12:02:13 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/16 12:02:13 INFO ResourceUtils: ==============================================================
+26/12/16 12:02:13 INFO SparkContext: Submitted application: EuroGrid-Spark-Verification
+26/12/16 12:02:13 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 
+1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/16 12:02:13 INFO ResourceProfile: Limiting resource is cpu
+26/12/16 12:02:13 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/16 12:02:13 INFO SecurityManager: Changing view acls to: spark
+26/12/16 12:02:13 INFO SecurityManager: Changing modify acls to: spark
+26/12/16 12:02:13 INFO SecurityManager: Changing view acls groups to: spark
+26/12/16 12:02:13 INFO SecurityManager: Changing modify acls groups to: spark
+26/12/16 12:02:14 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with 
+modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/16 12:02:14 INFO Utils: Successfully started service 'sparkDriver' on port 35565.
+26/12/16 12:02:14 INFO SparkEnv: Registering MapOutputTracker
+26/12/16 12:02:14 INFO SparkEnv: Registering BlockManagerMaster
+26/12/16 12:02:14 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/16 12:02:14 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/16 12:02:14 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/16 12:02:14 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-e774970f-2f15-44cb-b6c6-5f4a5791708f
+26/12/16 12:02:14 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/16 12:02:14 INFO SecurityManager: Changing view acls to: spark
+26/12/16 12:02:14 INFO SecurityManager: Changing modify acls to: spark
+26/12/16 12:02:14 INFO SecurityManager: Changing view acls groups to: spark
+26/12/16 12:02:14 INFO SecurityManager: Changing modify acls groups to: spark
+26/12/16 12:02:14 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with 
+modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/16 12:02:14 INFO Executor: Starting executor ID driver on host eda7a129d772
+26/12/16 12:02:14 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/16 12:02:14 INFO Executor: Java version 17.0.16
+26/12/16 12:02:14 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/16 12:02:14 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@6ad8c3b4 for default.
+26/12/16 12:02:14 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 45247.
+26/12/16 12:02:14 INFO NettyBlockTransferService: Server created on eda7a129d772:45247
+26/12/16 12:02:14 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/16 12:02:14 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, eda7a129d772, 45247, None)
+26/12/16 12:02:14 INFO BlockManagerMasterEndpoint: Registering block manager eda7a129d772:45247 with 1048.8 MiB RAM, BlockManagerId(driver, eda7a129d772, 45247, None)
+26/12/16 12:02:14 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, eda7a129d772, 45247, None)
+26/12/16 12:02:14 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, eda7a129d772, 45247, None)
+=================================================================
+EUROGRID INTELLIGENCE - SPARK VERIFICATION
+=================================================================
+
+===== SPARK ENVIRONMENT =====
+Spark version: 4.0.1
+Execution mode: local[4]
+Default parallelism: 4
+
+===== LOADING GOLD DATA =====
+Generation records: 24,386
+Columns: 7
+Input partitions: 1
+
+===== PARQUET SCHEMA =====
+root
+ |-- iso3_code: string (nullable = true)
+ |-- year: integer (nullable = true)
+ |-- energy_source: string (nullable = true)
+ |-- generation_twh: double (nullable = true)
+ |-- emissions_mtco2e: double (nullable = true)
+ |-- emissions_intensity: double (nullable = true)
+ |-- source_share_pct: double (nullable = true)
+
+
+===== COUNTRY-YEAR COVERAGE =====
+Countries and economies: 37
+Country-year pairs: 1,299
+
+===== ANALYTICAL QUERY =====
++---------+----+--------------+----------------+-------------------+
+|iso3_code|year|generation_twh|emissions_mtco2e|emissions_intensity|
++---------+----+--------------+----------------+-------------------+
+|FRA      |2025|574.372       |23.678          |41.224             |
+|DEU      |2025|497.035       |166.068         |334.117            |
+|TUR      |2025|353.86        |168.358         |475.776            |
+|GBR      |2025|293.659       |64.018          |218.001            |
+|ESP      |2025|288.315       |44.419          |154.064            |
+|ITA      |2025|265.199       |75.568          |284.948            |
+|POL      |2025|172.748       |102.062         |590.814            |
+|SWE      |2025|170.298       |6.059           |35.579             |
+|NOR      |2025|161.047       |4.521           |28.073             |
+|NLD      |2025|135.047       |34.254          |253.645            |
++---------+----+--------------+----------------+-------------------+
+only showing top 10 rows
+
+===== CROSS-ENGINE VALIDATION =====
+Germany 2025 generation: 497.04 TWh
+Record count validation: PASSED
+Country coverage validation: PASSED
+Country-year validation: PASSED
+DuckDB reference comparison: PASSED
+
+=================================================================
+SPARK VERIFICATION COMPLETED SUCCESSFULLY
+=================================================================

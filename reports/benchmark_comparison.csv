@@ -1,0 +1,5 @@
+scale_factor,input_records,duckdb_median_seconds,spark_median_seconds,duckdb_rows_per_second,spark_rows_per_second,duckdb_speedup,duckdb_result_groups,spark_result_groups,matched_result_groups,grouping_keys_match,count_mismatches,generation_mismatches,emissions_mismatches,validation_status
+1,24386,0.0047244,0.243050949,5161713.66,100332.87,51.4459,795,795,795,True,0,0,0,PASSED
+10,243860,0.0075596,0.209020057,32258320.55,1166682.3,27.6496,795,795,795,True,0,0,0,PASSED
+100,2438600,0.0189157,0.396942162,128919363.28,6143464.3,20.9848,795,795,795,True,0,0,0,PASSED
+1000,24386000,0.1133404,0.91432756,215157172.55,26670966.8,8.0671,795,795,795,True,0,0,0,PASSED
