@@ -2,7 +2,7 @@
     "project": "EuroGrid Intelligence",
     "layer": "Gold",
     "stage": "Dimension tables",
-    "completed_at_utc": "2026-12-15T20:31:34.982818+00:00",
+    "completed_at_utc": "2026-12-16T17:00:19.043583+00:00",
     "dimension_count": 3,
     "total_dimension_records": 98,
     "excluded_energy_sources": [

@@ -2,7 +2,7 @@
     "project": "EuroGrid Intelligence",
     "layer": "Gold",
     "stage": "Persistent analytical warehouse",
-    "completed_at_utc": "2026-12-15T20:31:38.599681+00:00",
+    "completed_at_utc": "2026-12-16T17:00:24.491367+00:00",
     "database_file": "eurogrid.duckdb",
     "database_size_bytes": 7352320,
     "duckdb_version": "2.0.1",
@@ -105,6 +105,6 @@
     "primary_key_constraints": 6,
     "foreign_key_constraints": 7,
     "persistence_validation": "PASSED",
-    "execution_seconds": 0.93,
+    "execution_seconds": 1.591,
     "pipeline_status": "PASSED"
 }

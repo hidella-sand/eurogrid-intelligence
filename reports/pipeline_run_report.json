@@ -1,14 +1,14 @@
 {
     "project": "EuroGrid Intelligence",
     "pipeline": "Bronze-Silver-Gold",
-    "started_at_utc": "2026-12-15T20:31:30.596512+00:00",
-    "completed_at_utc": "2026-12-15T20:31:39.425713+00:00",
+    "started_at_utc": "2026-12-16T17:00:12.062072+00:00",
+    "completed_at_utc": "2026-12-16T17:00:34.176763+00:00",
     "total_steps": 7,
     "completed_steps": 7,
     "passed_steps": 7,
     "failed_steps": 0,
     "unfinished_steps": 0,
-    "total_execution_seconds": 8.831,
+    "total_execution_seconds": 22.114,
     "pipeline_status": "PASSED",
     "error_message": null,
     "steps": [
@@ -19,9 +19,9 @@
                 "python",
                 "src/transformation/run_silver.py"
             ],
-            "started_at_utc": "2026-12-15T20:31:30.596512+00:00",
-            "completed_at_utc": "2026-12-15T20:31:34.616473+00:00",
-            "execution_seconds": 4.02,
+            "started_at_utc": "2026-12-16T17:00:12.062072+00:00",
+            "completed_at_utc": "2026-12-16T17:00:18.424025+00:00",
+            "execution_seconds": 6.36,
             "exit_code": 0,
             "status": "PASSED"
         },
@@ -32,9 +32,9 @@
                 "python",
                 "src/warehouse/build_dimensions.py"
             ],
-            "started_at_utc": "2026-12-15T20:31:34.616473+00:00",
-            "completed_at_utc": "2026-12-15T20:31:35.006818+00:00",
-            "execution_seconds": 0.39,
+            "started_at_utc": "2026-12-16T17:00:18.425035+00:00",
+            "completed_at_utc": "2026-12-16T17:00:19.092616+00:00",
+            "execution_seconds": 0.669,
             "exit_code": 0,
             "status": "PASSED"
         },
@@ -45,9 +45,9 @@
                 "python",
                 "src/warehouse/build_facts.py"
             ],
-            "started_at_utc": "2026-12-15T20:31:35.006818+00:00",
-            "completed_at_utc": "2026-12-15T20:31:35.437611+00:00",
-            "execution_seconds": 0.431,
+            "started_at_utc": "2026-12-16T17:00:19.094709+00:00",
+            "completed_at_utc": "2026-12-16T17:00:19.750978+00:00",
+            "execution_seconds": 0.656,
             "exit_code": 0,
             "status": "PASSED"
         },
@@ -58,9 +58,9 @@
                 "python",
                 "src/warehouse/build_kpis.py"
             ],
-            "started_at_utc": "2026-12-15T20:31:35.437611+00:00",
-            "completed_at_utc": "2026-12-15T20:31:36.408923+00:00",
-            "execution_seconds": 0.972,
+            "started_at_utc": "2026-12-16T17:00:19.750978+00:00",
+            "completed_at_utc": "2026-12-16T17:00:21.238254+00:00",
+            "execution_seconds": 1.487,
             "exit_code": 0,
             "status": "PASSED"
         },
@@ -71,9 +71,9 @@
                 "python",
                 "src/warehouse/audit_kpis.py"
             ],
-            "started_at_utc": "2026-12-15T20:31:36.408923+00:00",
-            "completed_at_utc": "2026-12-15T20:31:37.323965+00:00",
-            "execution_seconds": 0.915,
+            "started_at_utc": "2026-12-16T17:00:21.238254+00:00",
+            "completed_at_utc": "2026-12-16T17:00:22.567449+00:00",
+            "execution_seconds": 1.331,
             "exit_code": 0,
             "status": "PASSED"
         },
@@ -84,9 +84,9 @@
                 "python",
                 "src/warehouse/build_warehouse.py"
             ],
-            "started_at_utc": "2026-12-15T20:31:37.323965+00:00",
-            "completed_at_utc": "2026-12-15T20:31:38.650714+00:00",
-            "execution_seconds": 1.327,
+            "started_at_utc": "2026-12-16T17:00:22.567449+00:00",
+            "completed_at_utc": "2026-12-16T17:00:25.214033+00:00",
+            "execution_seconds": 2.519,
             "exit_code": 0,
             "status": "PASSED"
         },
@@ -100,9 +100,9 @@
                 "tests/test_warehouse.py",
                 "-v"
             ],
-            "started_at_utc": "2026-12-15T20:31:38.650714+00:00",
-            "completed_at_utc": "2026-12-15T20:31:39.425713+00:00",
-            "execution_seconds": 0.776,
+            "started_at_utc": "2026-12-16T17:00:25.307226+00:00",
+            "completed_at_utc": "2026-12-16T17:00:34.176763+00:00",
+            "execution_seconds": 8.863,
             "exit_code": 0,
             "status": "PASSED"
         }

@@ -1,3 +1,10 @@
+> **Historical planning document:** This document records
+> the initial design and planning decisions.
+> For the final implemented system, refer to
+> [Implemented Architecture](implemented_architecture.md)
+> and [Final Technical Review](final_technical_review.md).
+> AWS S3 supersedes the original Azure storage decision.
+
 # EuroGrid Intelligence — Architecture Decision Records
 
 ## 1. Purpose

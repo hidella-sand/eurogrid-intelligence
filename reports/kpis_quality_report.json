@@ -2,7 +2,7 @@
     "project": "EuroGrid Intelligence",
     "layer": "Gold",
     "stage": "Business KPIs",
-    "completed_at_utc": "2026-12-15T20:31:36.348363+00:00",
+    "completed_at_utc": "2026-12-16T17:00:21.130604+00:00",
     "table": "agg_country_year_kpis",
     "grain": "One country per reporting year",
     "primary_key": [
