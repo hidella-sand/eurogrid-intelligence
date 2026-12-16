@@ -1,0 +1,16 @@
+{
+  "name": "EuroGrid Intelligence",
+  "dataColors": [
+    "#087F8C",
+    "#E07832",
+    "#4263C4",
+    "#16865D",
+    "#64748B",
+    "#8B5CB5",
+    "#D9A441",
+    "#B94B50"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#142B49",
+  "tableAccent": "#087F8C"
+}
